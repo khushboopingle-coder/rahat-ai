@@ -46,8 +46,9 @@ low-cost server close to the response, without sending sensitive messages to a t
 floods, Hurricane Sandy (2012) and news articles about many other disasters, labelled with 36 categories by human
 annotators. Non-English messages were translated to English; the notebook uses the English `message` column.
 
-Cleaning removes empty and very short messages, untranslated text, ambiguous `related = maybe` rows and duplicate
-messages (26,248 rows → 25,968 unique messages). From these the notebook draws **2,000 training examples** and a **300-message held-out
+Cleaning removes empty and very short messages, the ~0.4 % of entries longer than 600 characters (long news articles,
+which also exhaust T4 memory), untranslated text, ambiguous `related = maybe` rows and duplicate messages
+(26,248 rows → 25,856 unique messages). From these the notebook draws **2,000 training examples** and a **300-message held-out
 test set** that is never trained on. Both are enriched with messages that contain needs, so the rare categories
 (`missing_people`, `clothing`, `money`) have enough examples to measure.
 
